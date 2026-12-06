@@ -14,6 +14,27 @@ export type Result = { headline: string; summary: string; metrics: Metric[]; fin
 export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
-export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
+export type ReadingStatus = 'pending' | 'verified'
+export type Reading = { id: string; station: string; value: number; at: string; status: ReadingStatus }
+export type CheckStatus = 'pending' | 'verified'
+export type CheckBatch = {
+  id: string
+  itemId: string
+  basis: number
+  readings: Reading[]
+  status: CheckStatus
+  effectiveValue: number | null
+  verifiedAt: string | null
+}
+export type Snapshot = {
+  id: string
+  at: string
+  scenario: string
+  parameters: Parameters
+  inputs: string[]
+  result: Result
+  capacityOverrides?: Record<string, number>
+  signed?: boolean
+}
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; checks: CheckBatch[]; role: Role }

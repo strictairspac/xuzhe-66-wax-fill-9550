@@ -31,6 +31,11 @@ function choose(id: string) {
         </div></section>
         <section class="panel">
           <div class="actions"><h2>交接凭证</h2><StatusPill :tone="signed ? 'good' : 'neutral'">{{ signed ? '已签发' : '待签发' }}</StatusPill></div>
+          <p v-if="run.capacityOverrides && Object.keys(run.capacityOverrides).length" class="signed-note">
+            本份演算采用的复量容积（mL）：<br />
+            <template v-for="(value, id) in run.capacityOverrides" :key="id">{{ id }} → {{ value }}　</template>
+            <br /><small>{{ signed ? '凭证已冻结，后续复量不改本份原数。' : '待签状态会随最新复量值重算，签发后冻结。' }}</small>
+          </p>
           <p v-if="signed" class="signed-note">{{ signed.note }}<br /><small>{{ rowTime(signed.at) }}</small></p>
           <label v-else class="field"><span>交接说明</span><textarea v-model="note" rows="3" :disabled="app.state.role !== 'reviewer'" /></label>
           <div class="actions action-row">
